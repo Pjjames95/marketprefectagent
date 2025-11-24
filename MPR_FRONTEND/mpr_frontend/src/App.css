@@ -1,0 +1,243 @@
+@import url('https://fonts.googleapis.com/css2.gstatic.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+  color: white;
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+/* Animated Candles Background — Shared Across All Pages */
+.candles-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.7;
+}
+
+.candle {
+  position: absolute;
+  bottom: -100px;
+  width: 14px;
+  background: transparent;
+  animation: rise 15s linear infinite;
+}
+
+.candle::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  height: 60px;
+  border-radius: 4px;
+  box-shadow: 0 0 15px currentColor;
+}
+
+.candle::after {
+  content: '';
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 2px;
+  height: 40px;
+  background: currentColor;
+  box-shadow: 0 0 10px currentColor;
+}
+
+/* Green Bullish Candles */
+.candle.green { color: #00ff88; }
+.candle.green::before { background: #00ff88; }
+
+/* Red Bearish Candles */
+.candle.red { color: #ff3b5c; }
+.candle.red::before { background: #ff3b5c; }
+
+/* Candle Positions & Delays */
+.candle:nth-child(1) { left: 10%; animation-delay: 0s; }
+.candle:nth-child(2) { left: 25%; animation-delay: 4s; height: 80px; }
+.candle:nth-child(3) { left: 40%; animation-delay: 8s; }
+.candle:nth-child(4) { left: 55%; animation-delay: 2s; height: 70px; }
+.candle:nth-child(5) { left: 70%; animation-delay: 10s; }
+.candle:nth-child(6) { left: 85%; animation-delay: 6s; height: 90px; }
+
+/* Rise Animation */
+@keyframes rise {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-120vh) rotate(5deg);
+    opacity: 0;
+  }
+}
+
+
+/* Main Layout */
+.app-wrapper {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
+
+/* Page Container */
+.page-container {
+  position: relative;
+  z-index: 1;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 60px 20px;
+  min-height: calc(100vh - 120px);
+}
+
+/* Glassmorphism Card — Used Everywhere */
+.glass-card {
+  background: white;
+  border-radius: 15px;
+  padding: 30px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  margin-bottom: 30px;
+}
+
+.glass-card:hover {
+  transform: translateY(-12px);
+  box-shadow: 0 35px 70px rgba(0, 0, 0, 0.6);
+  border-color: rgba(168, 237, 234, 0.4);
+}
+
+/* Premium Gradient Button */
+.btn-primary 
+  {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  padding: 16px 36px;
+  border: none;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 1.2rem;
+  cursor: pointer;
+  box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+  transition: all 0.3s ease;
+  width: 100%;
+  max-width: 400px;
+  margin: 20px auto;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.btn-primary:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 40px rgba(102, 126, 234, 0.6);
+}
+
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.1);
+  color: #b0c0ff;
+  padding: 12px 28px;
+  border: 1px solid rgba(168, 237, 234, 0.3);
+  border-radius: 50px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-secondary:hover {
+  background: rgba(168, 237, 234, 0.2);
+  color: white;
+}
+
+
+h2, h3, h4 {
+  background: linear-gradient(90deg, black, #667eea, black);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+
+input[type="text"],
+input[type="number"],
+textarea,
+select {
+  width: 100%;
+  padding: 16px 20px;
+  border-radius: 16px;
+  border: 2px solid rgba(168, 237, 234, 0.2);
+  background: rgba(255, 255, 255, 0.08);
+  color: blue;
+  font-size: 1.1rem;
+  transition: all 0.3s ease;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 25px rgba(102, 126, 234, 0.3);
+}
+
+/* File Upload Area */
+.file-upload-area {
+  border: 3px dashed rgba(102, 126, 234, 0.5);
+  border-radius: 24px;
+  padding: 60px 20px;
+  text-align: center;
+  background: rgba(102, 126, 234, 0.05);
+  position: relative;
+  cursor: pointer;
+  transition: all 0.4s ease;
+}
+
+.file-upload-area:hover {
+  border-color: #667eea;
+  background: rgba(102, 126, 234, 0.15);
+}
+
+.file-upload-area input[type="file"] {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .glass-card {
+    padding: 30px;
+  }
+  .btn-primary {
+    font-size: 1.1rem;
+    padding: 14px 28px;
+  }
+  h2 {
+    font-size: 2.8rem;
+  }
+}
