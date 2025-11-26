@@ -197,6 +197,7 @@ user_financial_plans: retrieves the different user financial plans requested by 
 
 # TOOLS USED
 - Django Rest Framework(backend)
+- Vertex AI( the brain of the whole agent)
 - Beautifulsoup(for real time data scrapping from the financial times website)
 - Google cloud and ai platforms( for our brain/ vertex AI through Gemini)
 - PyPDF2( responsible for the retrieval/upload and summarisation of the uploaded pdfs, also for the function to download the generated response(for later))

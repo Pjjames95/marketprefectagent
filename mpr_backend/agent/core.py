@@ -259,6 +259,14 @@ class MarketPrefectAgent:
         
         ADDITIONAL FUNDAMENTAL METRICS:
         {self._format_additional_data(additional_ft_data)}
+
+        EPS PARSING RULES (Apply these rules internally to the Raw EPS Data before analysis):
+        1. If EPS contains null indicators ('-', 'N/A', '—', 'n/a'), treat as unavailable
+        2. Extract numeric values from formats like "KES 35.25", "$35.25", "35.25 EPS", "35.25 per share"
+        3. Remove comma separators (e.g., "1,234.56" becomes 1234.56)
+        4. SANITY CHECK (do not mention in response): For NSE stocks, EPS should typically be between 1-50 KES
+        - If extracted value > 1000 and < 10000: Divide by 1000 (multiplier error from scraping)
+        - If extracted value >= 10000: Divide by 1000 (multiplier error from scraping)
         
         ANALYSIS REQUIREMENTS:
         1. Trading Recommendation (STRONG_BUY, BUY, HOLD, SELL, STRONG_SELL)
@@ -832,6 +840,7 @@ class MarketPrefectAgent:
         except Exception as e:
             print(f"❌ Error parsing '{value_text}' for {field_type}: {e}")
             return None
+        
 
     def _parse_numeric_value(self, number_str: str, multiplier: str = None):
         """Parse numeric values with multiplier support"""
